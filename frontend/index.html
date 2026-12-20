@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Spam Message Classifier</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>🛡️ AI Spam Message Classifier</h1>
+    <p class="subtitle">Paste an SMS, email or chat message. A TF-IDF + Naive Bayes model
+    tells you if it is spam, and shows the words that gave it away.</p>
+    <p id="stats" class="stats">Loading model info…</p>
+  </header>
+
+  <section class="card">
+    <label for="message">Message to check</label>
+    <textarea id="message" rows="5" placeholder="e.g. Congratulations! You have won a FREE iPhone. Click here to claim your prize now!"></textarea>
+    <div class="row">
+      <button id="checkBtn" onclick="classify()">Check message</button>
+      <button class="ghost" onclick="tryExample('spam')">Try a spam example</button>
+      <button class="ghost" onclick="tryExample('ham')">Try a normal example</button>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2 id="verdict"></h2>
+    <div class="meter"><div id="meterFill"></div></div>
+    <p id="prob"></p>
+    <p id="confidence"></p>
+    <div id="words"></div>
+  </section>
+
+  <section class="card">
+    <h2>Batch check</h2>
+    <p class="muted">One message per line, up to 20 lines.</p>
+    <textarea id="batch" rows="5" placeholder="Paste several messages, one per line…"></textarea>
+    <div class="row"><button onclick="classifyBatch()">Check all</button></div>
+    <ul id="batchResults"></ul>
+  </section>
+
+  <footer>
+    <p class="muted">Model: TF-IDF (1–2 grams) + Multinomial Naive Bayes, trained on a
+    small built-in dataset of 120 labelled messages. Educational demo, not a
+    production spam filter.</p>
+  </footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
